@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Systematic Review: AI in Healthcare</title>
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow: hidden; background-color: #f4f4f4; color: #333; }
+        .slide-container { width: 100vw; height: 100vh; position: relative; }
+        .slide { display: none; width: 100%; height: 100%; padding: 60px; box-sizing: border-box; background: white; flex-direction: column; justify-content: center; align-items: center; text-align: center; animation: fadeIn 0.5s; }
+        .slide.active { display: flex; }
+        
+        /* Typography */
+        h1 { font-size: 3.5rem; color: #0056b3; margin-bottom: 20px; }
+        h2 { font-size: 2.5rem; color: #004494; margin-bottom: 30px; border-bottom: 2px solid #ddd; padding-bottom: 10px; }
+        ul { text-align: left; font-size: 1.8rem; line-height: 1.6; max-width: 800px; margin: 0 auto; }
+        p { font-size: 1.5rem; max-width: 900px; line-height: 1.6; }
+        .stat-box { background: #eef6ff; border-left: 10px solid #0056b3; padding: 20px; margin: 20px 0; font-size: 2rem; }
+        .highlight { color: #d9534f; font-weight: bold; }
+        .small-text { font-size: 1rem; color: #666; margin-top: 50px; }
+
+        /* Navigation */
+        .controls { position: absolute; bottom: 20px; right: 20px; display: flex; gap: 10px; }
+        button { padding: 10px 20px; font-size: 1rem; cursor: pointer; background: #0056b3; color: white; border: none; border-radius: 5px; }
+        button:hover { background: #003d82; }
+        .progress-bar { position: absolute; bottom: 0; left: 0; height: 5px; background: #0056b3; transition: width 0.3s; }
+        
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="slide-container" id="container">
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Slide 1: Title -->
+    <div class="slide active">
+        <h1>A Systematic Review of Digital Health & AI</h1>
+        <h2>Improving Patient Safety, Lowering Medical Errors, and Enhancing Care Quality</h2>
+        <p><strong>Based on the research by:</strong> Chou Kue, Prof. Dr. Trish Williams, et al. (Oct 2023)</p>
+        <p><em>Presented by: [Your Name]</em></p>
+    </div>
+
+    <!-- Slide 2: The Problem -->
+    <div class="slide">
+        <h2>The Crisis in Healthcare</h2>
+        <ul>
+            <li>Medical errors are the <strong>3rd leading cause of death</strong>.</li>
+            <li><strong>250,000+</strong> patients die annually in U.S. hospitals due to mistakes.</li>
+            <li>Misdiagnosis causes <strong>795,000</strong> deaths or disabilities annually.</li>
+            <li><em>"A jet crash occurring every day."</em> - Institute of Medicine</li>
+        </ul>
+    </div>
+
+    <!-- Slide 3: The Solution? -->
+    <div class="slide">
+        <h2>Enter: Artificial Intelligence</h2>
+        <p>The healthcare industry is transforming into a future of Digital Health.</p>
+        <div class="stat-box">
+            Goal: Use AI to analyze data, predict complex errors, and develop prevention strategies.
+        </div>
+        <p><strong>Research Question:</strong> Does AI actually have a statistically significant effect on safety and errors?</p>
+    </div>
+
+    <!-- Slide 4: Key Definitions -->
+    <div class="slide">
+        <h2>Defining the Terms</h2>
+        <ul>
+            <li><strong>Digital Health:</strong> Technology to improve health/wellness (includes rules, culture, security).</li>
+            <li><strong>AI in Healthcare:</strong> Machines with human-like capabilities (learning, planning, problem-solving).</li>
+            <li><strong>Machine Learning (ML):</strong> Algorithms that learn from data without explicit programming.</li>
+        </ul>
+    </div>
+
+    <!-- Slide 5: Methodology -->
+    <div class="slide">
+        <h2>Methodology: Systematic Review</h2>
+        <ul>
+            <li><strong>Initial Search:</strong> 1,227,891 articles found.</li>
+            <li><strong>Databases:</strong> PubMed, ScienceDirect, Flinders Library, WHO.</li>
+            <li><strong>Filtering Process:</strong> Titles -> Abstracts -> Full Text -> Quality Assessment.</li>
+            <li><strong>Final Sample:</strong> <span class="highlight">58 Reviews Included.</span></li>
+        </ul>
+    </div>
+
+    <!-- Slide 6: The PRISMA Flow -->
+    <div class="slide">
+        <h2>The Selection Funnel (PRISMA)</h2>
+        <p>From 1.2 million results down to 58 highly specific papers.</p>
+        <div class="stat-box">
+            36,879 results on Quality of Care<br>
+            11,697 results on Medical Errors<br>
+            13,448 results on Patient Safety
+        </div>
+        <p>Strict exclusion criteria applied (removed marketing, non-academic, old data).</p>
+    </div>
+
+    <!-- Slide 7: The Positive Findings -->
+    <div class="slide">
+        <h2>Where AI Succeeds</h2>
+        <p>According to the 58 included reviews:</p>
+        <ul>
+            <li><span class="highlight">69%</span> of research found AI improves <strong>Quality of Care</strong>.</li>
+            <li>AI can potentially reduce medical errors by <strong>30–40%</strong>.</li>
+            <li>AI can solve <strong>20%</strong> of unmet clinical demand.</li>
+        </ul>
+    </div>
+
+    <!-- Slide 8: The Reality Check -->
+    <div class="slide">
+        <h2>The Statistical Gap</h2>
+        <p>Despite the positive percentages, there are issues:</p>
+        <ul>
+            <li>Only <strong>17%</strong> demonstrated substantial impact on Patient Safety.</li>
+            <li>Only <strong>14%</strong> could explain decreases in Medication Errors.</li>
+            <li>Most studies showed "potential" rather than proven "outcome."</li>
+        </ul>
+    </div>
+
+    <!-- Slide 9: Hypothesis Testing -->
+    <div class="slide">
+        <h2>Statistical Significance (T-Test)</h2>
+        <div class="stat-box">
+            Result: P-Value > 0.05
+        </div>
+        <p><strong>The Null Hypothesis (H0) could NOT be rejected.</strong></p>
+        <p><em>Translation:</em> While promising, the current data does not strictly prove that AI is transforming safety across the board yet. The results may be due to random variation.</p>
+    </div>
+
+    <!-- Slide 10: Why? The Barriers -->
+    <div class="slide">
+        <h2>Barriers to Success</h2>
+        <ul>
+            <li><strong>Funding:</strong> High costs prevent implementation.</li>
+            <li><strong>Data Integrity:</strong> Issues with "Black Box" AI, overfitting, and data bias.</li>
+            <li><strong>Human Factor:</strong> Medical workers lack technical training to interpret AI metrics.</li>
+            <li><strong>Complexity:</strong> Healthcare workflows are too complex for current standalone AI tools.</li>
+        </ul>
+    </div>
+
+    <!-- Slide 11: Effective Use Cases -->
+    <div class="slide">
+        <h2>Where is AI Working Now?</h2>
+        <p>The review found specific successes in:</p>
+        <ul>
+            <li><strong>Pre-surgery Checklists:</strong> Electronic documentation and verification.</li>
+            <li><strong>Prescription Safety:</strong> Verifying treatments match prescriptions.</li>
+            <li><strong>Diagnostics:</strong> Analyzing big data to predict complex diseases humans might miss.</li>
+        </ul>
+    </div>
+
+    <!-- Slide 12: Conclusion -->
+    <div class="slide">
+        <h2>Conclusion</h2>
+        <ul>
+            <li>AI has massive potential to revolutionize healthcare.</li>
+            <li>Currently: Strongest in <strong>Quality of Care</strong>, weaker in proven <strong>Safety/Error reduction</strong>.</li>
+            <li>Future needs: Better funding, improved staff training, and rigorous data collection to prove significance.</li>
+        </ul>
+    </div>
+
+    <!-- Slide 13: Q&A -->
+    <div class="slide">
+        <h1>Thank You</h1>
+        <h2>Questions?</h2>
+        <p class="small-text">Press Left/Right Arrows to navigate</p>
+    </div>
+
+    <div class="controls">
+        <button onclick="changeSlide(-1)">Previous</button>
+        <button onclick="changeSlide(1)">Next</button>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const progressBar = document.getElementById('progressBar');
+
+    function showSlide(index) {
+        if (index >= slides.length) currentSlide = 0;
+        if (index < 0) currentSlide = slides.length - 1;
+        
+        slides.forEach((slide, i) => {
+            slide.classList.remove('active');
+            if (i === currentSlide) slide.classList.add('active');
+        });
+
+        // Update Progress Bar
+        const progress = ((currentSlide + 1) / slides.length) * 100;
+        progressBar.style.width = progress + '%';
+    }
+
+    function changeSlide(direction) {
+        currentSlide += direction;
+        showSlide(currentSlide);
+    }
+
+    // Keyboard Navigation
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') changeSlide(1);
+        if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+</script>
+
+</body>
+</html>
