@@ -4,170 +4,474 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Systematic Review: AI in Healthcare</title>
+    <!-- Importing Google Fonts for Professional Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <style>
-        body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow: hidden; background-color: #f4f4f4; color: #333; }
-        .slide-container { width: 100vw; height: 100vh; position: relative; }
-        .slide { display: none; width: 100%; height: 100%; padding: 60px; box-sizing: border-box; background: white; flex-direction: column; justify-content: center; align-items: center; text-align: center; animation: fadeIn 0.5s; }
-        .slide.active { display: flex; }
-        
-        /* Typography */
-        h1 { font-size: 3.5rem; color: #0056b3; margin-bottom: 20px; }
-        h2 { font-size: 2.5rem; color: #004494; margin-bottom: 30px; border-bottom: 2px solid #ddd; padding-bottom: 10px; }
-        ul { text-align: left; font-size: 1.8rem; line-height: 1.6; max-width: 800px; margin: 0 auto; }
-        p { font-size: 1.5rem; max-width: 900px; line-height: 1.6; }
-        .stat-box { background: #eef6ff; border-left: 10px solid #0056b3; padding: 20px; margin: 20px 0; font-size: 2rem; }
-        .highlight { color: #d9534f; font-weight: bold; }
-        .small-text { font-size: 1rem; color: #666; margin-top: 50px; }
+        :root {
+            --primary: #003366; /* Academic Blue */
+            --accent: #00a8cc;  /* Tech Cyan */
+            --text: #2c3e50;
+            --light-bg: #f8f9fa;
+            --quote-color: #555;
+        }
 
-        /* Navigation */
-        .controls { position: absolute; bottom: 20px; right: 20px; display: flex; gap: 10px; }
-        button { padding: 10px 20px; font-size: 1rem; cursor: pointer; background: #0056b3; color: white; border: none; border-radius: 5px; }
-        button:hover { background: #003d82; }
-        .progress-bar { position: absolute; bottom: 0; left: 0; height: 5px; background: #0056b3; transition: width 0.3s; }
+        body { margin: 0; font-family: 'Lato', sans-serif; overflow: hidden; color: var(--text); background: var(--light-bg); }
         
-        /* Animations */
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        /* Layout Structure */
+        .slide-container { width: 100vw; height: 100vh; position: relative; }
+        
+        .slide { 
+            display: none; 
+            width: 100%; 
+            height: 100%; 
+            box-sizing: border-box; 
+            animation: fadeIn 0.6s ease-in-out;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .slide.active { display: flex; flex-direction: row; }
+
+        /* Split Screen Design */
+        .content-side {
+            flex: 1;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        .visual-side {
+            flex: 1;
+            background-color: #e9ecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Image Placeholder Styles */
+        .img-placeholder {
+            width: 80%;
+            height: 60%;
+            background-color: #bdc3c7;
+            border: 2px dashed #7f8c8d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+            font-size: 1.2rem;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        /* To replace image, users can use this class in the HTML */
+        .real-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        /* Typography */
+        h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--primary); margin-bottom: 20px; line-height: 1.1; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: var(--primary); margin-bottom: 30px; border-left: 5px solid var(--accent); padding-left: 20px; }
+        h3 { font-size: 1.5rem; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+        
+        p { font-size: 1.4rem; line-height: 1.8; margin-bottom: 20px; max-width: 650px; }
+        
+        ul { font-size: 1.3rem; line-height: 1.8; margin-bottom: 30px; padding-left: 20px; }
+        li { margin-bottom: 15px; }
+
+        /* Special Elements */
+        .quote-box {
+            background: #fff;
+            border-left: 8px solid var(--accent);
+            padding: 30px;
+            font-style: italic;
+            font-size: 1.6rem;
+            color: var(--quote-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin: 30px 0;
+        }
+        .quote-author { display: block; margin-top: 15px; font-size: 1rem; font-weight: bold; color: var(--primary); font-style: normal; }
+
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+        .stat-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; }
+        .stat-number { font-size: 3rem; font-weight: bold; color: var(--accent); display: block; }
+        .stat-label { font-size: 1rem; color: #666; }
+
+        /* Controls */
+        .footer-controls {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: white;
+            border-top: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            box-sizing: border-box;
+            z-index: 100;
+        }
+
+        .progress-container { width: 40%; height: 5px; background: #eee; border-radius: 5px; overflow: hidden; }
+        .progress-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.3s; }
+        
+        .nav-btns button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        .nav-btns button:hover { background: #002244; }
+
+        .slide-counter { font-weight: bold; color: var(--text); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     </style>
 </head>
 <body>
 
 <div class="slide-container" id="container">
-    <div class="progress-bar" id="progressBar"></div>
 
-    <!-- Slide 1: Title -->
+    <!-- SLIDE 1: TITLE -->
     <div class="slide active">
-        <h1>A Systematic Review of Digital Health & AI</h1>
-        <h2>Improving Patient Safety, Lowering Medical Errors, and Enhancing Care Quality</h2>
-        <p><strong>Based on the research by:</strong> Chou Kue, Prof. Dr. Trish Williams, et al. (Oct 2023)</p>
-        <p><em>Presented by: [Your Name]</em></p>
-    </div>
-
-    <!-- Slide 2: The Problem -->
-    <div class="slide">
-        <h2>The Crisis in Healthcare</h2>
-        <ul>
-            <li>Medical errors are the <strong>3rd leading cause of death</strong>.</li>
-            <li><strong>250,000+</strong> patients die annually in U.S. hospitals due to mistakes.</li>
-            <li>Misdiagnosis causes <strong>795,000</strong> deaths or disabilities annually.</li>
-            <li><em>"A jet crash occurring every day."</em> - Institute of Medicine</li>
-        </ul>
-    </div>
-
-    <!-- Slide 3: The Solution? -->
-    <div class="slide">
-        <h2>Enter: Artificial Intelligence</h2>
-        <p>The healthcare industry is transforming into a future of Digital Health.</p>
-        <div class="stat-box">
-            Goal: Use AI to analyze data, predict complex errors, and develop prevention strategies.
+        <div class="content-side">
+            <h3>Systematic Review</h3>
+            <h1>Digital Health & AI in Healthcare</h1>
+            <p style="font-size: 1.8rem; color: #555;">Improve patient safety, lower medical errors, and enhance the quality of care.</p>
+            <p><strong>Published:</strong> October 2023</p>
+            <p><strong>Authors:</strong> Kue, Williams, Perimal-Lewis, & McCauley<br>(Flinders University)</p>
         </div>
-        <p><strong>Research Question:</strong> Does AI actually have a statistically significant effect on safety and errors?</p>
-    </div>
-
-    <!-- Slide 4: Key Definitions -->
-    <div class="slide">
-        <h2>Defining the Terms</h2>
-        <ul>
-            <li><strong>Digital Health:</strong> Technology to improve health/wellness (includes rules, culture, security).</li>
-            <li><strong>AI in Healthcare:</strong> Machines with human-like capabilities (learning, planning, problem-solving).</li>
-            <li><strong>Machine Learning (ML):</strong> Algorithms that learn from data without explicit programming.</li>
-        </ul>
-    </div>
-
-    <!-- Slide 5: Methodology -->
-    <div class="slide">
-        <h2>Methodology: Systematic Review</h2>
-        <ul>
-            <li><strong>Initial Search:</strong> 1,227,891 articles found.</li>
-            <li><strong>Databases:</strong> PubMed, ScienceDirect, Flinders Library, WHO.</li>
-            <li><strong>Filtering Process:</strong> Titles -> Abstracts -> Full Text -> Quality Assessment.</li>
-            <li><strong>Final Sample:</strong> <span class="highlight">58 Reviews Included.</span></li>
-        </ul>
-    </div>
-
-    <!-- Slide 6: The PRISMA Flow -->
-    <div class="slide">
-        <h2>The Selection Funnel (PRISMA)</h2>
-        <p>From 1.2 million results down to 58 highly specific papers.</p>
-        <div class="stat-box">
-            36,879 results on Quality of Care<br>
-            11,697 results on Medical Errors<br>
-            13,448 results on Patient Safety
+        <div class="visual-side" style="background-color: var(--primary);">
+            <div class="img-placeholder" style="border-color: white; background: rgba(255,255,255,0.1);">
+                IMAGE IDEA:<br>
+                A high-quality futuristic graphic of a human brain merging with digital circuits/nodes.
+            </div>
         </div>
-        <p>Strict exclusion criteria applied (removed marketing, non-academic, old data).</p>
     </div>
 
-    <!-- Slide 7: The Positive Findings -->
+    <!-- SLIDE 2: THE CONTEXT -->
     <div class="slide">
-        <h2>Where AI Succeeds</h2>
-        <p>According to the 58 included reviews:</p>
-        <ul>
-            <li><span class="highlight">69%</span> of research found AI improves <strong>Quality of Care</strong>.</li>
-            <li>AI can potentially reduce medical errors by <strong>30–40%</strong>.</li>
-            <li>AI can solve <strong>20%</strong> of unmet clinical demand.</li>
-        </ul>
-    </div>
-
-    <!-- Slide 8: The Reality Check -->
-    <div class="slide">
-        <h2>The Statistical Gap</h2>
-        <p>Despite the positive percentages, there are issues:</p>
-        <ul>
-            <li>Only <strong>17%</strong> demonstrated substantial impact on Patient Safety.</li>
-            <li>Only <strong>14%</strong> could explain decreases in Medication Errors.</li>
-            <li>Most studies showed "potential" rather than proven "outcome."</li>
-        </ul>
-    </div>
-
-    <!-- Slide 9: Hypothesis Testing -->
-    <div class="slide">
-        <h2>Statistical Significance (T-Test)</h2>
-        <div class="stat-box">
-            Result: P-Value > 0.05
+        <div class="content-side">
+            <h2>The "Unsafe Care" Crisis</h2>
+            <p>Before analyzing AI, we must understand the severity of the current healthcare landscape.</p>
+            <div class="quote-box">
+                "Using the overused metaphor of a jet crash occurring every day, the Institute of Medicine estimated that between 44,000 and 98,000 deaths annually were related to unsafe care."
+                <span class="quote-author">- Page 1, Introduction</span>
+            </div>
+            <p><strong>250,000</strong> patients pass away annually in U.S. hospitals due to mistakes (Jaklevic, 2023).</p>
         </div>
-        <p><strong>The Null Hypothesis (H0) could NOT be rejected.</strong></p>
-        <p><em>Translation:</em> While promising, the current data does not strictly prove that AI is transforming safety across the board yet. The results may be due to random variation.</p>
+        <div class="visual-side">
+            <div class="img-placeholder">
+                IMAGE IDEA:<br>
+                A busy, chaotic hospital corridor or a conceptual image of a plane silhouette to represent the metaphor.
+            </div>
+        </div>
     </div>
 
-    <!-- Slide 10: Why? The Barriers -->
+    <!-- SLIDE 3: PROBLEM STATEMENT -->
     <div class="slide">
-        <h2>Barriers to Success</h2>
-        <ul>
-            <li><strong>Funding:</strong> High costs prevent implementation.</li>
-            <li><strong>Data Integrity:</strong> Issues with "Black Box" AI, overfitting, and data bias.</li>
-            <li><strong>Human Factor:</strong> Medical workers lack technical training to interpret AI metrics.</li>
-            <li><strong>Complexity:</strong> Healthcare workflows are too complex for current standalone AI tools.</li>
-        </ul>
+        <div class="content-side">
+            <h2>Why is this happening?</h2>
+            <p>The review identifies the root causes of these high mortality rates:</p>
+            <ul>
+                <li><strong>Complexity:</strong> The healthcare delivery system is too fragmented.</li>
+                <li><strong>Workflow Inefficiencies:</strong> Doctors are overworked and burnt out.</li>
+                <li><strong>Misdiagnosis:</strong> Causes 795,000 deaths or lifelong disabilities annually.</li>
+            </ul>
+        </div>
+        <div class="visual-side">
+            <div class="img-placeholder">
+                IMAGE IDEA:<br>
+                An exhausted doctor holding their head in hands, or a complex maze graphic.
+            </div>
+        </div>
     </div>
 
-    <!-- Slide 11: Effective Use Cases -->
+    <!-- SLIDE 4: THE PROPOSED SOLUTION -->
     <div class="slide">
-        <h2>Where is AI Working Now?</h2>
-        <p>The review found specific successes in:</p>
-        <ul>
-            <li><strong>Pre-surgery Checklists:</strong> Electronic documentation and verification.</li>
-            <li><strong>Prescription Safety:</strong> Verifying treatments match prescriptions.</li>
-            <li><strong>Diagnostics:</strong> Analyzing big data to predict complex diseases humans might miss.</li>
-        </ul>
+        <div class="content-side">
+            <h2>The Shift to Digital Health</h2>
+            <p>The industry is evolving to use Artificial Intelligence (AI) to:</p>
+            <ol>
+                <li>Analyze massive medical datasets.</li>
+                <li>Understand complex errors.</li>
+                <li>Develop new prevention strategies.</li>
+            </ol>
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <span class="stat-number">30-40%</span>
+                    <span class="stat-label">Potential Error Reduction via AI</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">20%</span>
+                    <span class="stat-label">Of Unmet Clinical Demand Solved</span>
+                </div>
+            </div>
+        </div>
+        <div class="visual-side">
+            <div class="img-placeholder">
+                IMAGE IDEA:<br>
+                A doctor holding a tablet with a holographic overlay of patient data.
+            </div>
+        </div>
     </div>
 
-    <!-- Slide 12: Conclusion -->
+    <!-- SLIDE 5: METHODOLOGY -->
     <div class="slide">
-        <h2>Conclusion</h2>
-        <ul>
-            <li>AI has massive potential to revolutionize healthcare.</li>
-            <li>Currently: Strongest in <strong>Quality of Care</strong>, weaker in proven <strong>Safety/Error reduction</strong>.</li>
-            <li>Future needs: Better funding, improved staff training, and rigorous data collection to prove significance.</li>
-        </ul>
+        <div class="content-side">
+            <h2>Methodology: Systematic Review</h2>
+            <p>This was not a single clinical trial, but a rigorous review of global literature.</p>
+            <ul>
+                <li><strong>Search Period:</strong> April 2023 – October 2023.</li>
+                <li><strong>Databases:</strong> PubMed, ScienceDirect, Flinders University Library, WHO.</li>
+                <li><strong>Keywords:</strong> "AI", "Machine Learning", "Patient Safety", "Medical Errors".</li>
+            </ul>
+            <p>They used the <strong>PRISMA</strong> method to filter results.</p>
+        </div>
+        <div class="visual-side">
+            <div class="img-placeholder">
+                IMAGE IDEA:<br>
+                A screenshot of the PRISMA Flow Diagram from Page 6 (Figure 1) of the PDF.
+            </div>
+        </div>
     </div>
 
-    <!-- Slide 13: Q&A -->
+    <!-- SLIDE 6: THE FILTERING PROCESS -->
     <div class="slide">
-        <h1>Thank You</h1>
-        <h2>Questions?</h2>
-        <p class="small-text">Press Left/Right Arrows to navigate</p>
+        <div class="content-side">
+            <h2>From 1.2 Million to 58</h2>
+            <p>The filtering process was aggressive to ensure high-quality data.</p>
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <span class="stat-number">1.2M</span>
+                    <span class="stat-label">Initial Search Results</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">58</span>
+                    <span class="stat-label">Final Included Reviews</span>
+                </div>
+            </div>
+            <p style="margin-top:20px;"><strong>Exclusion Criteria:</strong> Marketing materials, non-academic articles, and studies without clear data on safety/errors were removed.</p>
+        </div>
+        <div class="visual-side">
+            <div class="img-placeholder">
+                IMAGE IDEA:<br>
+                A funnel graphic showing many dots entering the top and few drops coming out the bottom.
+            </div>
+        </div>
     </div>
 
-    <div class="controls">
+    <!-- SLIDE 7: RESULTS - QUALITY OF CARE -->
+    <div class="slide">
+        <div class="content-side">
+            <h3>Finding #1</h3>
+            <h2>Impact on Quality of Care</h2>
+            <p>This was the strongest area for AI intervention.</p>
+            <div class="quote-box">
+                "According to the data, 69% of research have found that applying AI in healthcare can improve the quality of care."
+            </div>
+            <p>AI helps streamline workflows, improve resource allocation, and assists in diagnosing complex diseases.</p>
+        </div>
+        <div class="visual-side">
+            <div class="img-placeholder">
+                IMAGE IDEA:<br>
+                A pie chart showing 69% filled (or use the chart from Figure 4 in the PDF).
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: RESULTS - SAFETY & ERRORS -->
+    <div class="slide">
+        <div class="content-side">
+            <h3>Finding #2</h3>
+            <h2>Safety & Medical Errors</h2>
+            <p>While Quality of Care was high, specific safety metrics were lower.</p>
+            <ul>
+                <li>Only <strong>17%</strong> of studies demonstrated a substantial impact on enhancing patient safety.</li>
+                <li>Only <strong>14%</strong> could definitively explain a decrease in medication errors.</li>
+            </ul>
+            <p><strong>The Gap:</strong> It is easier to improve the "experience" (Quality) than to statistically prove you prevented a death (Safety).</p>
+        </div>
+        <div class="visual-side">
+            <div class="img-placeholder">
+                IMAGE IDEA:<br>
+                A bar chart comparing "Quality (69%)" vs "Safety (17%)" vs "Errors (14%)".
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: HYPOTHESIS TESTING -->
+    <div class="slide">
+        <div class="content-side">
+            <h2>The Statistical Reality Check</h2>
+            <p>The researchers performed a T-Test to see if these results were statistically significant.</p>
+            <div class="stat-card" style="background: #ffebee;">
+                <span class="stat-label">Null Hypothesis (H0)</span>
+                <p>"There is no statistically significant effect on patient safety."</p>
+                <span class="stat-number" style="color: #c62828; font-size: 2rem;">Result: Not Rejected</span>
+            </div>
+            <p style="margin-top: 20px;">Because P-Values were > 0.05, the study could not scientifically confirm that AI eliminates errors yet.</p>
+        </div>
+        <div class="visual-side">
+            <div class="img-placeholder">
+                IMAGE IDEA:<br>
+                An image of a mathematical graph showing a bell curve or a chalkboard with statistics equations.
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: INTERPRETING THE RESULT -->
+    <div class="slide">
+        <div class="content-side">
+            <h2>What does "Not Rejected" mean?</h2>
+            <p>It does <strong>not</strong> mean AI doesn't work.</p>
+            <div class="quote-box">
+                "The observed result is most likely the result of random variation in the sample means."
+            </div>
+            <p>It means that across the 58 studies, the data was too varied to make a guaranteed global claim. Some hospitals saw massive success, others saw none.</p>
+        </div>
+        <div class="visual-side">
+            <div class="img-placeholder">
+                IMAGE IDEA:<br>
+                Abstract image of scattered puzzle pieces, representing varied data.
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: BARRIERS TO SUCCESS -->
+    <div class="slide">
+        <div class="content-side">
+            <h2>Why isn't the data stronger?</h2>
+            <p>The review identified critical barriers preventing AI from reaching its potential:</p>
+            <ul>
+                <li><strong>Funding:</strong> Lack of financing leads to limited access.</li>
+                <li><strong>Data Integrity:</strong> Issues with "data bias" and "overfitting."</li>
+                <li><strong>Integration:</strong> AI is often a standalone product, not integrated into the workflow.</li>
+            </ul>
+        </div>
+        <div class="visual-side">
+            <div class="img-placeholder">
+                IMAGE IDEA:<br>
+                A graphic of a wall or hurdle on a running track.
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: THE KNOWLEDGE GAP -->
+    <div class="slide">
+        <div class="content-side">
+            <h2>The "Black Box" Problem</h2>
+            <p>A major finding was the lack of human capability to use the tools.</p>
+            <div class="quote-box">
+                "Medical workers often lack the technical knowledge necessary to comprehend how complex AI functions."
+                <span class="quote-author">- Page 7</span>
+            </div>
+            <p>If doctors don't understand <em>why</em> the AI made a recommendation, they are hesitant to follow it.</p>
+        </div>
+        <div class="visual-side">
+            <div class="img-placeholder">
+                IMAGE IDEA:<br>
+                A medical professional looking confused at a computer screen or robot.
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 13: WHERE IT WORKS -->
+    <div class="slide">
+        <div class="content-side">
+            <h2>Current Success Stories</h2>
+            <p>Despite the challenges, AI is proving effective in specific niches:</p>
+            <ul>
+                <li><strong>Pre-Surgery Checklists:</strong> Electronic documentation for safety.</li>
+                <li><strong>Prescription Verification:</strong> Ensuring treatments match prescriptions.</li>
+                <li><strong>Robotic Surgery:</strong> Predicted to save almost $45 billion annually by 2025 (Ball, 2021).</li>
+            </ul>
+        </div>
+        <div class="visual-side">
+            <div class="img-placeholder">
+                IMAGE IDEA:<br>
+                A Da Vinci surgical robot or a close up of a digital checklist.
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 14: FUTURE RECOMMENDATIONS -->
+    <div class="slide">
+        <div class="content-side">
+            <h2>Future Recommendations</h2>
+            <p>To move from "Potential" to "Proven," the study suggests:</p>
+            <ol>
+                <li><strong>Holistic Approach:</strong> AI must be sustainable throughout the health system.</li>
+                <li><strong>Training:</strong> Physicians need training to recognize AI flaws (like bias).</li>
+                <li><strong>Standardization:</strong> We need quantitative data standards to measure "safety" accurately.</li>
+            </ol>
+        </div>
+        <div class="visual-side">
+            <div class="img-placeholder">
+                IMAGE IDEA:<br>
+                A handshake between a human hand and a robot hand.
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 15: CONCLUSION -->
+    <div class="slide">
+        <div class="content-side">
+            <h2>Conclusion</h2>
+            <p><strong>1.</strong> AI improves Quality of Care significantly (69%).</p>
+            <p><strong>2.</strong> AI has the <em>capacity</em> to reduce errors by 30-40%, but widespread statistical significance is not yet proven.</p>
+            <p><strong>3.</strong> The future requires balancing the "Triangle of Healthcare": Cost, Quality, and Access.</p>
+        </div>
+        <div class="visual-side">
+            <div class="img-placeholder">
+                IMAGE IDEA:<br>
+                A serene image of a healthy patient leaving a hospital, representing the ultimate goal.
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 16: END -->
+    <div class="slide">
+        <div class="content-side" style="text-align: center; align-items: center;">
+            <h1>Thank You</h1>
+            <p>A Systematic Review of Digital Health and AI in Healthcare</p>
+            <p style="margin-top: 40px;"><strong>Questions?</strong></p>
+        </div>
+        <div class="visual-side" style="background: var(--primary);">
+            <div class="img-placeholder" style="background: transparent; border: none;">
+                <!-- Final decorative element -->
+                <div style="font-size: 5rem; color: white;">?</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- NAVIGATION FOOTER -->
+<div class="footer-controls">
+    <div class="slide-counter" id="slideCounter">Slide 1 of 16</div>
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="nav-btns">
         <button onclick="changeSlide(-1)">Previous</button>
         <button onclick="changeSlide(1)">Next</button>
     </div>
@@ -177,6 +481,7 @@
     let currentSlide = 0;
     const slides = document.querySelectorAll('.slide');
     const progressBar = document.getElementById('progressBar');
+    const slideCounter = document.getElementById('slideCounter');
 
     function showSlide(index) {
         if (index >= slides.length) currentSlide = 0;
@@ -190,6 +495,9 @@
         // Update Progress Bar
         const progress = ((currentSlide + 1) / slides.length) * 100;
         progressBar.style.width = progress + '%';
+        
+        // Update Counter
+        slideCounter.innerText = `Slide ${currentSlide + 1} of ${slides.length}`;
     }
 
     function changeSlide(direction) {
@@ -202,6 +510,9 @@
         if (e.key === 'ArrowRight') changeSlide(1);
         if (e.key === 'ArrowLeft') changeSlide(-1);
     });
+
+    // Initialize
+    showSlide(0);
 </script>
 
 </body>
